@@ -1,4 +1,4 @@
-# CanCycle R0.9 — independent component laboratory
+# CanCycle R0.10 — independent component laboratory
 
 ## Intended user experience
 
@@ -83,6 +83,34 @@ Open [component-lab.html](r09/component-lab.html) locally for two standalone ine
 Verification: JavaScript syntax check and ten core numerical model tests passed, including slip, forward-only state, finite travel, and pad response. The GitHub blob matches the tested local HTML. Browser local-file navigation was blocked; actual rendering and UI playback were not verified in this revision. Do not represent core tests as browser or physical tests.
 
 Next candidate configurations: A, evaluate guarded rotary can-opening precedent and compare cylindrical versus flat-surface access for separately qualified coating-removal trials; B, compare independent qualified forming methods and characterize prepared alloy response, bonding, and voids. Existing opener patent US2647306A (https://patents.google.com/patent/US2647306A/en) and beverage-can thermomechanical study (https://doi.org/10.1080/25787616.2022.2158562) are references, not proof of a viable room-temperature CanCycle. Preserve all canonical module and safety requirements. No more placeholder whole-machine geometry, fake throughput, or autonomous authorization of hazardous physical tests.
+
+## R0.10 — Machine C component development (2026-12-14)
+
+Owner scope: Machine C is a secondary workstream within the same CanCycle development environment, not a separate scheduled task. Machines A / Input and B / Output remain primary. Preserve independent forward-only mechanical operation, shared handwheel/grip and effort philosophy, removable contained material handoffs, replaceable subassemblies, zero electronics in any eventual physical machine, and all earlier safety/physical-evidence gates. Earlier A decoating requirements remain a system requirement; C investigates a separate module without prematurely selecting which machine performs each preparation step. B continues research with independently characterized clean feedstock while C is unresolved.
+
+| Component | Functional development contract | Evidence required before physical selection |
+|---|---|---|
+| C1 intake and isolation | Accept a traceable, contained batch from A; reject unsupported or uncertain feedstock; independent wheel, no transmitted hazardous energy. | Inert handoff and fault behavior; independent safety review. |
+| C2 decoating | Investigate low-hazard surface access and nonabrasive coating detachment separately from loose-flake separation. Include lid, body, internal liner and exterior ink/varnish/sealant. | Qualified laboratory characterization of residual organics, metal loss and contained debris. No technique selected yet. |
+| C3 classification | Compare enclosed rotary redistribution, gravity and mechanically driven air classification as conceptual alternatives. Keep separate metal-rich, polymer-rich and uncertain/reject streams. Size screening alone does not establish material identity; do not rely on a perfect density split. | Characterized samples, stream-specific mass and composition, recovery, purity, reject fraction, mass closure and uncertainty; no real mechanism settings inferred from synthetic scores. |
+| C4 final wash | Compare dry-only baseline, plain water and mild aluminum-compatible pH-neutral aqueous cleaning as optional candidates. Separate the wash-water waste path from solid waste. Disinfection is optional, not proof of bonding readiness. | Residual organics, cleaner residue, corrosion and waste capture; qualified compatibility and safety review. No flammable alcohol bath, heat, hazardous acids/bases or uncontained waste. |
+| C5 drain and dry | Isolated passive drainage and drying concepts; keep wet or uncertain material out of B. No powered heaters. | Residual moisture, recontamination, corrosion, retained liquid, elapsed time and independent acceptance method. |
+| C6 acceptance and transfer | Distinguish the metal-rich classification stream from independently qualified clean/dry feedstock. Retain uncertain material; transfer only qualified feedstock through the established isolated removable container. | Independently reviewed cleanliness and moisture criteria, actual material characterization, rejection evidence, safe handoff and traceability. An entirely mechanical physical acceptance method remains unresolved. |
+
+Research completion means independently inspectable component designs, qualified evidence and documented rejected alternatives, followed by engineering review; a drawn assembly or software test is not a complete physical machine. Continue A/B component development from R0.9 while incrementally researching C. Preserve every existing approval, cost, and safety hold. No new autonomous worker or separate project.
+
+### C3 offline accounting benchmark
+
+Run `python projects/cancycle/r010/separation_model.py` (Python standard library). Eight tests passed locally, including mass conservation, overlapping material classes, the reject/purity tradeoff, boundary rejection, empty product, absent metal, invalid inputs and no hardware release. The verified repository blob is `e09ac3de5af0a5cb9609ebef675207b56e3da3ab`.
+
+The deliberately invented six-sample fixture yields the following accounting demonstration, NOT machine performance:
+
+| Synthetic comparison | Metal recovery | Metal-stream purity | Total reject fraction |
+|---|---:|---:|---:|
+| Single decision boundary | 80% | 80% | 0% |
+| Wider uncertain band | 50% | 100% | 50% |
+
+Both conserve synthetic mass. No physical classifier settings, actual material response, coating removal or bonding are established. A nominally pure classified metal stream in this model is not verified clean metal. The next C increment is to compare cited detachment and sorting principles, establish a qualified measurement protocol for coating residue and classification, and reuse the existing trial evaluator for measured data when independently authorized. Dry/wet comparisons must separately account for water and cleaner so apparent wet mass does not inflate metal recovery. No new spending or physical fabrication authorized.
 
 ## Prototype sequence
 
