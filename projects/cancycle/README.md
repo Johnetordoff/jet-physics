@@ -1,4 +1,4 @@
-# CanCycle R0.5 — modular mechanical research requirements
+# CanCycle R0.6 — dual-wheel modular mechanical research
 
 ## Intended user experience
 
@@ -47,6 +47,17 @@ Supersedes the integrated-first development approach. Keep the electronics-free,
 5. Require independently reviewed safety, fault containment and applicable public installation acceptance before home/public metal-processing use.
 
 Reusable `module-gates.js` is an offline evidence-bookkeeping model with self-tests. It cannot verify evidence authenticity, actuate machinery, certify bonding, or authorize operation. Its only positive status is eligibility for review of the next research step, not permission to build or run hardware.
+
+## R0.6 owner directive — independent dual handwheels
+
+The owner approves a two-wheel architecture, superseding the prior single-handwheel constraint. Use this as the preferred concept for investigation, not an approved mechanical construction design. All physical functions remain entirely mechanical, forward-only at each public wheel, without kickback or sudden energy release. Either module should be independently operable for research and sequential use by one person; two users may operate simultaneously only following independently validated isolation and guarding.
+
+- Wheel A: automatic intake (guarded traction rollers are a candidate for investigation), opening, interior/exterior coating removal, separate collection of nonmetallic waste, feedstock acceptance, preliminary compaction and deposit into a contained intermediate buffer. Coating chemistry varies; do not assume the liner is polyurethane or peelable.
+- Wheel B: accept independently qualified prepared material, controlled consolidation, product verification and dispensing. Distinguish simple compacted scrap from metallurgically bonded aluminum; no assumed bonding.
+- Intermediate buffer: isolate each module and prevent cross-transmission of movement or hazardous energy. Require reviewed mechanical full/empty prevention, no access to hazardous material or moving parts, jam isolation, rejection segregation, material accounting, safe stopping and service-only recovery. A fault in either module must not expose the other operator to danger. No unverified load-bearing geometry or high-force fabrication.
+- Progress: separate mechanical turn counters and stage indicators. Turning A must not mechanically advance B or vice versa; the buffer is a material handoff, not a shared hazardous drive.
+- Capacity: measure independent cycle durations and buffer behavior before making throughput claims. Ideal steady-state throughput with two simultaneous operators is limited by the slower stage; compared with sequential operation, the ideal improvement is (tA+tB)/max(tA,tB), at most 2, excluding transfer, downtime and constraints. Do not infer a speedup or bonding success without measurements.
+- Validation order: qualify A and B independently, use inert low-energy surrogates to study buffer interaction and simultaneous/uneven operation, then qualify the integrated machine with one credible full physical cycle, ten cycles and only subsequently endurance. Independent engineering and applicable public/home safety acceptance remain mandatory.
 
 ## Prototype sequence
 
