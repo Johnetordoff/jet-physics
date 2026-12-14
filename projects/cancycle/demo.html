@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>CanCycle R0.2 — offline interaction simulator</title>
+<style>
+:root{color-scheme:dark;font:16px system-ui,sans-serif;background:#141a20;color:#e8edf1}
+body{max-width:42rem;margin:2rem auto;padding:1rem}
+main{background:#222b33;border:1px solid #53636e;border-radius:1.5rem;padding:1.5rem}
+button{font:inherit;padding:.7rem;border:1px solid #a8b4bc;border-radius:.6rem;background:#34434e;color:white;margin:.2rem}
+button:disabled{opacity:.4}button:focus-visible{outline:3px solid white}
+#count{font-size:3rem;letter-spacing:.12em;font-family:monospace;margin:.5rem 0}
+small{color:#d5dce0}details{margin-top:1rem}summary{cursor:pointer}
+</style>
+<main><h1>CanCycle <small>R0.2</small></h1>
+<p>Offline interaction model of an entirely mechanical machine. No machinery connected, no aluminum processed. Counts are illustrative only.</p>
+<p id="status" role="status"></p>
+<div id="count" aria-label="Accepted virtual turns">0000</div>
+<p>Illustrative mechanical odometer — forward only</p>
+<div id="public">
+<button data-event="insert">Insert virtual can</button>
+<button data-event="forward">Turn forward</button>
+<button data-event="reverse">Attempt reverse</button>
+<button data-event="pause">Stop turning</button>
+<button data-event="collect">Collect virtual output</button>
+</div>
+<details><summary>Offline research test events — not physical user controls</summary>
+<div id="test">
+<button data-event="inspection-pass">Simulate cleaning accepted</button>
+<button data-event="inspection-fail">Simulate cleaning rejected</button>
+<button data-event="verification-pass">Simulate product accepted</button>
+<button data-event="verification-fail">Simulate product rejected</button>
+<button data-event="jam">Simulate jam</button>
+<button data-event="service-isolate">Simulate qualified service isolation</button>
+<button data-event="service-reset">Simulate isolated service reset</button>
+</div></details>
+<p id="notice" aria-live="polite"></p></main>
+<script src="mechanical-cycle.js"></script>
+<script>
+"use strict";
+let state=initialCycle();
+const labels={idle:"Ready for an empty can",captured:"Can captured",opening:"Opening can",decoating:"Removing coatings",segregating:"Separating waste",inspection:"Awaiting feedstock acceptance evidence",consolidating:"Consolidating",verification:"Awaiting product acceptance evidence",dispensing:"Ready to dispense",complete:"Virtual output ready",fault:"Fault — service isolation required",rejected:"Rejected — service isolation required"};
+function render(){
+ document.getElementById("status").textContent=labels[state.stage]+(state.paused?" — paused":"");
+ document.getElementById("count").textContent=String(state.turns).padStart(4,"0");
+ for(const b of document.querySelectorAll("[data-event]")){
+  const event=b.dataset.event;b.disabled=event!=="reverse"&&cycleStep(state,event)===state;
+ }
+}
+document.querySelector("main").addEventListener("click",event=>{
+ const action=event.target.dataset.event;if(!action)return;
+ const next=cycleStep(state,action);
+ document.getElementById("notice").textContent=action==="reverse"?"Reverse blocked in the model.":next===state?"No transition.":"Virtual event: "+action;
+ state=next;render();
+});
+render();
+</script></html>

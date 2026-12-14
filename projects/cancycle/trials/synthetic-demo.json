@@ -1,0 +1,14 @@
+{
+  "trial_id": "synthetic-demo-001",
+  "revision": "R0.1",
+  "protocol_id": "mock-v1",
+  "kind": "simulated",
+  "input_g": 13,
+  "product_g": 11,
+  "waste_g": 1,
+  "retained_g": 1,
+  "mass_uncertainty_g": 0.1,
+  "turns": 30,
+  "elapsed_s": 60,
+  "evidence": {}
+}

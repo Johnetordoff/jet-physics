@@ -1,0 +1,60 @@
+# CanCycle R0.2 — mechanical operating requirements
+
+## Intended user experience
+
+A person inserts an empty can, turns an accessible, rounded handwheel, sees progress, and receives one smooth-edged aluminum-alloy piece. One separate service-only waste container captures removed internal/external coatings and sealant. A failed cleanliness, bonding or safety check must cause rejection, never a success indication. No user access to sharp edges, debris, moving tooling or hazardous energy.
+
+## R0.2 owner requirements — entirely mechanical
+
+This section supersedes any electronic-display or controller concept. All operating and safety functions on the eventual physical machine must be mechanical: no electricity, electronics, motors, batteries, powered sensors, or digital displays. Software remains an offline research and interaction-modeling tool only.
+
+One public handwheel rotates in one direction only; no backward rotation, kickback, or sudden stored-energy discharge is permitted. Retain cycle position when the user stops. The handwheel supplies all normal operating work. A mechanical revolution counter and mechanically indexed stage indicator must show progress; any remaining-turn estimate must be based on validated data, never presented as proof of completion or safety.
+
+Functional sequence: capture empty can in guarded intake; automatically separate top and retain it for metal recovery; remove adherent internal liner and external inks/varnish/sealant; collect nonmetal waste separately; verify feedstock acceptance; gradually consolidate cleaned alloy; verify product acceptance; dispense smooth output; return automatically to intake-ready state without reverse public input. Treat the owner's coarse scraping/scooping concept as a hypothesis, not an approved cutting or abrasion design. Cured liners are not necessarily polyethylene or peelable. Lid and body both need cleaning. No fine airborne metal/polymer dust, exposed blades, pinch points, or uncontrolled stored energy.
+
+Internal motions may return to their starting position while public input remains one-way. The machine's mass is not a substitute for a rated load-bearing structure or verified containment. A jam, abnormal condition, insufficient cleaning, or uncertain bonding must inhibit progress/dispensing; never ask the public to crank harder. Provide independently engineered mechanical stopping, fault containment and service-only safe energy isolation/recovery. A one-way input must not prevent qualified service personnel from making the equipment safe. Protect against forced reverse, overspeed, misuse, wet/closed cans and foreign objects. No public reset of faults under retained energy.
+
+The complete physical implementation, including electronics-free quality acceptance, is unverified. Qualification requires physical evidence and independent engineering review; do not claim a turn counter can detect coatings or bonding. No hardware sizing, sharp-tool geometry, high-force mechanism fabrication or real machine control is provided here. First demonstrator uses inert materials and low energy only.
+
+### Reusable offline sequence model
+
+Open demo.html locally for the browser-only simulation. Run `node projects/cancycle/mechanical-cycle.js` for the 17 state-transition checks. The model represents ordered stages, forward-only public input, retained progress, simulated inspection/verification outcomes, collection/reset and fault isolation. Its stage transitions and accepted-turn counts are illustrative and are not actual machine timing or a mechanical design. Test-only approval and isolation buttons represent hypothetical external evidence; they are not controls on the physical sculpture. Do not use this model to actuate hardware.
+
+## Prototype sequence
+
+| Stage | Physical deliverable | Advancement evidence |
+|---|---|---|
+| A | Non-load-bearing interaction demonstrator with inert surrogate and isolated progress display | Observed usability; stop/reset; backward-turn and interruption behavior; no hazardous processing |
+| B | Supervised lab feedstock preparation research | Quantified residual coating and captured waste; measured aluminum loss; material traceability |
+| C | Professionally guarded consolidation trials | Metallurgical bonding, cross sections, density, mechanical tests, actual energy and time; compare against known alloy reference |
+| D | Integrated engineering prototype | Independent design review and verified fault containment, guarding, maintenance isolation and rejected-feedstock handling |
+| E | Public/home pilot | Applicable local permissions, independent safety validation, accessible interface, abuse and lifecycle testing |
+
+No stage authorizes the next by itself. No home metal-working or public installation before qualified engineering approval. Neither slower actuation nor an enclosure alone establishes safety. The system must not use a stored-energy burst. No geometry or force ratings are specified before engineering analysis.
+
+The R0.1 demo is a static browser simulation, not a machine controller. Its turn count is arbitrary. An early physical demonstrator can use only a low-energy mock interaction and an inert output, clearly labeled. The actual product remains the original aluminum alloy; no assertion of elemental purity or suitability for structural uses.
+
+## Reusable reproducibility workflow
+
+Run from repository root with Python 3.10+ (standard library only):
+
+```sh
+python tools/evaluate_trial.py self-test
+python tools/evaluate_trial.py evaluate projects/cancycle/trials/synthetic-demo.json
+python tools/evaluate_trial.py compare trial-a.json trial-b.json
+```
+
+Each trial is an immutable JSON record (copy the synthetic example, change identifiers, and label actual observations as measured only when measured). Keep the protocol ID constant for comparable conditions, and record distinct trial IDs and revision IDs. Record masses in grams, elapsed time in seconds, whole turns, measurement uncertainty and optional measured work in joules. Product fraction is total product mass divided by total input mass; it is not aluminum purity or recovery efficiency. Record all waste and retained mass, and investigate closure errors. In evidence fields, reference actual independent records, not placeholders; software checks presence only. No software result is a safety approval.
+
+Store test method, instrument and calibration details, feedstock composition, residual coating results, inspection records, failure reports, and independently reviewed safety evidence alongside measured trials. Keep original observations immutable. Use the same protocol to compare revisions, and change protocol ID when the procedure changes. Maintain a changelog with hypotheses, changes, test outcomes and reasons for rejection. Synthetic data must never be represented as physical outcomes.
+
+Prioritize reliable cleanliness and bonding before speed; after that, compare measured cycle time, human energy, recovered mass and reject rate. Do not increase forces or speeds based on the bookkeeping tool. No hardware-control interface is included.
+
+## Open research questions
+
+- Can adherent cured coatings be removed and captured in a low-hazard enclosed process without generating airborne metal dust or significant material loss?
+- Can real cleaned can alloy be bonded at room temperature with a suitable qualified process?
+- Can a human-powered system achieve acceptable effort and cycle time with verified fault containment?
+- Can the complete device satisfy both public-art accessibility and independent machinery safety requirements?
+
+Each remains unverified. The 2022 can study used hot processes; the 2011 cold swarf study is not a proof of whole-can processing. See the root research charter for sources.

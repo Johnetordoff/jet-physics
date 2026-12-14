@@ -2,9 +2,11 @@
 
 Reproducible applied-physics and engineering research. First project: CanCycle.
 
-## CanCycle R0.1 — human-powered aluminum recycling sculpture
+## CanCycle R0.2 — entirely mechanical aluminum recycling sculpture
 
 Goal: insert one empty beverage can, turn a handwheel with visible progress, and collect a smooth, genuinely consolidated aluminum-alloy piece. Automatically segregate interior liner, exterior coatings and sealant into contained waste. No melting, acid, plasma, fine combustible metal powder, or abrupt stored-energy release. Home/public use is a **future acceptance target**, not an established capability.
+
+The physical machine must be entirely mechanical, including forward-only handwheel, retained cycle position, automatic sequential preparation/consolidation/reset, a mechanical progress indicator and independent mechanical safeguarding. No electricity or electronic parts. See `projects/cancycle/README.md` for binding R0.2 requirements; offline software is for research only.
 
 ### Research pipeline
 
