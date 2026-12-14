@@ -1,4 +1,4 @@
-# CanCycle R0.2 — mechanical operating requirements
+# CanCycle R0.5 — modular mechanical research requirements
 
 ## Intended user experience
 
@@ -29,6 +29,24 @@ Playback supports one, ten or 1,000 virtual cans, at 1×, 30×, 120× or 600× s
 Verification on 2026-12-14: Node ran 100,000 cycles / 26,000,000 turns / 600,000 stage transitions. Headless Chromium, using the HTML content directly, passed one and ten cycle playback (260 and 2,600 turns), reverse retains progress, simulated jam blocks playback, endurance button, and no script errors. No physical reliability or safety result.
 
 Next: commission qualified mechanical engineering and material characterization to establish the actual cleaning/consolidation process and independently validated motion/force and fault models. Model non-load-bearing surrogate motion first; require physically measured evidence before modeling or claiming actual bonding, coating removal, life or safe public use. Continue to keep offline simulation independent of the all-mechanical physical machine.
+
+## R0.5 owner directive — modular development and isolated material handoff (2026-12-14)
+
+Supersedes the integrated-first development approach. Keep the electronics-free, forward-only human interface and indoor/public safety requirements. Build and validate separate modules before integrating them. No assumed-success end-to-end animation or endurance count is physical evidence.
+
+- **Module A / preparation:** accept empty cans; automatic opening; separate nonmetal coatings, inks and sealants from all aluminum parts; contain residues; characterize residual organics and aluminum loss; reject unqualified feedstock. Cured coating removal is the first unresolved research question.
+- **Intermediate chamber / handoff:** physically isolated, contained accepted feedstock buffer, with mass and lot traceability in research records, segregation of rejected material and independent engineering review of jam/overfill and access protection. Compare single-can versus multi-can batch handling as separate hypotheses; accumulation does not imply lower force or work. Default research reference remains one-can-equivalent mass. Do not assume that the original can identity persists in a mixed batch.
+- **Module B / consolidation:** independently evaluate qualified prepared alloy using professionally rated guarded laboratory equipment; establish whether compaction produces actual metallurgical bonding rather than compressed scrap; characterize density, internal interfaces, material quality, measured work and time. Begin using independently characterized feedstock so Module A cannot obscure Module B results.
+- **Integration:** only after independent physical acceptance evidence for both modules and the handoff. Preserve a single forward-only public handwheel, purely mechanical operation and progress indication. No load-bearing fabrication, public operation or physical safety approval from software tests. Maintain independent qualified engineering review and recorded failure evidence.
+
+### Modular test order
+1. Characterize liner and exterior coatings; compare enclosed low-hazard preparation concepts in appropriate qualified facilities. Record residue, captured waste, metal loss and mass closure.
+2. Independently characterize consolidation outcomes for known material; distinguish compacted from metallurgically bonded material.
+3. Validate the non-load-bearing handoff/interface and rejection/isolation logic with inert surrogates; measure actual handling results separately.
+4. Integrate only validated modules; perform one credible full physical cycle before repeating ten cycles, then consider wear and endurance tests. Do not count hypothetical cycles as successful recycling.
+5. Require independently reviewed safety, fault containment and applicable public installation acceptance before home/public metal-processing use.
+
+Reusable `module-gates.js` is an offline evidence-bookkeeping model with self-tests. It cannot verify evidence authenticity, actuate machinery, certify bonding, or authorize operation. Its only positive status is eligibility for review of the next research step, not permission to build or run hardware.
 
 ## Prototype sequence
 
