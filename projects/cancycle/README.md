@@ -1,8 +1,24 @@
-# CanCycle R0.1
+# CanCycle R0.2 — mechanical operating requirements
 
 ## Intended user experience
 
 A person inserts an empty can, turns an accessible, rounded handwheel, sees progress, and receives one smooth-edged aluminum-alloy piece. One separate service-only waste container captures removed internal/external coatings and sealant. A failed cleanliness, bonding or safety check must cause rejection, never a success indication. No user access to sharp edges, debris, moving tooling or hazardous energy.
+
+## R0.2 owner requirements — entirely mechanical
+
+This section supersedes any electronic-display or controller concept. All operating and safety functions on the eventual physical machine must be mechanical: no electricity, electronics, motors, batteries, powered sensors, or digital displays. Software remains an offline research and interaction-modeling tool only.
+
+One public handwheel rotates in one direction only; no backward rotation, kickback, or sudden stored-energy discharge is permitted. Retain cycle position when the user stops. The handwheel supplies all normal operating work. A mechanical revolution counter and mechanically indexed stage indicator must show progress; any remaining-turn estimate must be based on validated data, never presented as proof of completion or safety.
+
+Functional sequence: capture empty can in guarded intake; automatically separate top and retain it for metal recovery; remove adherent internal liner and external inks/varnish/sealant; collect nonmetal waste separately; verify feedstock acceptance; gradually consolidate cleaned alloy; verify product acceptance; dispense smooth output; return automatically to intake-ready state without reverse public input. Treat the owner's coarse scraping/scooping concept as a hypothesis, not an approved cutting or abrasion design. Cured liners are not necessarily polyethylene or peelable. Lid and body both need cleaning. No fine airborne metal/polymer dust, exposed blades, pinch points, or uncontrolled stored energy.
+
+Internal motions may return to their starting position while public input remains one-way. The machine's mass is not a substitute for a rated load-bearing structure or verified containment. A jam, abnormal condition, insufficient cleaning, or uncertain bonding must inhibit progress/dispensing; never ask the public to crank harder. Provide independently engineered mechanical stopping, fault containment and service-only safe energy isolation/recovery. A one-way input must not prevent qualified service personnel from making the equipment safe. Protect against forced reverse, overspeed, misuse, wet/closed cans and foreign objects. No public reset of faults under retained energy.
+
+The complete physical implementation, including electronics-free quality acceptance, is unverified. Qualification requires physical evidence and independent engineering review; do not claim a turn counter can detect coatings or bonding. No hardware sizing, sharp-tool geometry, high-force mechanism fabrication or real machine control is provided here. First demonstrator uses inert materials and low energy only.
+
+### Reusable offline sequence model
+
+Open demo.html locally for the browser-only simulation. Run `node projects/cancycle/mechanical-cycle.js` for the 17 state-transition checks. The model represents ordered stages, forward-only public input, retained progress, simulated inspection/verification outcomes, collection/reset and fault isolation. Its stage transitions and accepted-turn counts are illustrative and are not actual machine timing or a mechanical design. Test-only approval and isolation buttons represent hypothetical external evidence; they are not controls on the physical sculpture. Do not use this model to actuate hardware.
 
 ## Prototype sequence
 
