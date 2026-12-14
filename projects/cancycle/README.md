@@ -1,4 +1,4 @@
-# CanCycle R0.7 — independent CAD and engineering research
+# CanCycle R0.8 — component-first mechanical research
 
 ## Intended user experience
 
@@ -71,6 +71,10 @@ Canonical names: Machine A / Input Machine; Machine B / Output Machine. Build an
 Next engineering milestones: independent actual mechanisms and validated contact/large-deformation models. A requires thin-shell can handling and experimentally characterized liner adhesion/removal. B requires qualified screw/drive engineering, nonlinear structural/contact analysis with calibrated alloy behavior, measured feedstock compaction and metallurgical bonding evidence. Do not infer bonding from stress/strain or compaction alone. No machine safety or lifetime claim without physical validation, independent review and public-use acceptance. The project must not represent placeholder geometry or repeated state transitions as working mechanisms.
 
 Reference tooling: CadQuery STEP assemblies (https://cadquery.readthedocs.io/en/latest/assy.html); CalculiX nonlinear FEA (https://calculix.de/); Abaqus/Explicit nonlinear contact and large-deformation simulation (https://www.3ds.com/products/simulia/abaqus/explicit). No external solver installation or license purchase authorized or performed.
+
+## R0.8 — component-first redesign (current)
+
+The owner explicitly releases R0.7 geometry as a constraint. Develop individual simple-machine mechanisms with independently testable motion and material-response evidence before selecting a final layout. Keep the canonical independent Machine A/Input Machine and Machine B/Output Machine, common handwheel concept, separate feedstock transfer, replaceable parts, entirely mechanical forward-only operation and strict household/public safety requirements. See [component options and evidence register](r08/component-options.md). No further placeholder-block assemblies or fictitious endurance progress.
 
 ## Prototype sequence
 
