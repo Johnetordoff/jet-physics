@@ -1,4 +1,4 @@
-# CanCycle R0.8 — component-first mechanical research
+# CanCycle R0.9 — independent component laboratory
 
 ## Intended user experience
 
@@ -75,6 +75,14 @@ Reference tooling: CadQuery STEP assemblies (https://cadquery.readthedocs.io/en/
 ## R0.8 — component-first redesign (current)
 
 The owner explicitly releases R0.7 geometry as a constraint. Develop individual simple-machine mechanisms with independently testable motion and material-response evidence before selecting a final layout. Keep the canonical independent Machine A/Input Machine and Machine B/Output Machine, common handwheel concept, separate feedstock transfer, replaceable parts, entirely mechanical forward-only operation and strict household/public safety requirements. See [component options and evidence register](r08/component-options.md). No further placeholder-block assemblies or fictitious endurance progress.
+
+## R0.9 — independent component laboratory (2026-12-14)
+
+Open [component-lab.html](r09/component-lab.html) locally for two standalone inert-motion experiments. Machine A: opposed roller transport of a paper-like surrogate with a simplified assumed traction threshold, demonstrating motion versus slip. Machine B: guided screw-driven carriage with ideal normalized travel and soft-pad deformation; no actual screw/press sizing, metal loads, die geometry, or metal consolidation. Both controls are independent, forward-only models with finite travel and test-only reset. They do not implement the production mechanism, validate contact, or authorize fabrication.
+
+Verification: JavaScript syntax check and ten core numerical model tests passed, including slip, forward-only state, finite travel, and pad response. The GitHub blob matches the tested local HTML. Browser local-file navigation was blocked; actual rendering and UI playback were not verified in this revision. Do not represent core tests as browser or physical tests.
+
+Next candidate configurations: A, evaluate guarded rotary can-opening precedent and compare cylindrical versus flat-surface access for separately qualified coating-removal trials; B, compare independent qualified forming methods and characterize prepared alloy response, bonding, and voids. Existing opener patent US2647306A (https://patents.google.com/patent/US2647306A/en) and beverage-can thermomechanical study (https://doi.org/10.1080/25787616.2022.2158562) are references, not proof of a viable room-temperature CanCycle. Preserve all canonical module and safety requirements. No more placeholder whole-machine geometry, fake throughput, or autonomous authorization of hazardous physical tests.
 
 ## Prototype sequence
 
