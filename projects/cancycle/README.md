@@ -1,4 +1,4 @@
-# CanCycle R0.6 — dual-wheel modular mechanical research
+# CanCycle R0.7 — independent CAD and engineering research
 
 ## Intended user experience
 
@@ -58,6 +58,19 @@ The owner approves a two-wheel architecture, superseding the prior single-handwh
 - Progress: separate mechanical turn counters and stage indicators. Turning A must not mechanically advance B or vice versa; the buffer is a material handoff, not a shared hazardous drive.
 - Capacity: measure independent cycle durations and buffer behavior before making throughput claims. Ideal steady-state throughput with two simultaneous operators is limited by the slower stage; compared with sequential operation, the ideal improvement is (tA+tB)/max(tA,tB), at most 2, excluding transfer, downtime and constraints. Do not infer a speedup or bonding success without measurements.
 - Validation order: qualify A and B independently, use inert low-energy surrogates to study buffer interaction and simultaneous/uneven operation, then qualify the integrated machine with one credible full physical cycle, ten cycles and only subsequently endurance. Independent engineering and applicable public/home safety acceptance remain mandatory.
+
+## R0.7 — two independent machines, CAD and physics workflow
+
+Canonical names: Machine A / Input Machine; Machine B / Output Machine. Build and test separately. A accepts cans and produces a removable container of qualified prepared aluminum; B accepts independently characterized material. For early supervised tests use isolated manual transfer of a safe accepted feedstock container, not a mechanical connection. Later integration is optional. Use a shared handwheel and freely rotating grip concept, shared human-effort target (not a validated load), forward-only public motion, purely mechanical physical operation and replaceable subassemblies. This supersedes an integrated shared buffer as a requirement. Actual safe handoff, overload management and safeguarding remain engineering work.
+
+### Reproduce
+- With Python and CadQuery 2.8.0: run `python projects/cancycle/r07/generate_cad.py`. Outputs separate STEP space-claim assemblies and CAD mesh JSON. Twelve solids for A, eleven for B; both validated as CAD solids and round-tripped through STEP on 2026-12-14. Geometry is not load-rated, clearance-validated or a tooling design. All dimensions are illustrative.
+- Run `python projects/cancycle/r07/material_benchmark.py` (standard library only). Six numerical checks passed for a dimensionless one-dimensional elastic-plastic material point. It is not calibrated aluminum, finite-element contact analysis or a prediction of machine force, bonding or safety.
+- A standalone local HTML viewer was generated from CAD tessellations and the computed material-point curve; desktop/mobile Chromium content tests verified rotation, component visibility, A/B selection and no script errors. The viewer is not a machine simulation. Viewer generator and STEP binaries are local artifacts, not included in this commit.
+
+Next engineering milestones: independent actual mechanisms and validated contact/large-deformation models. A requires thin-shell can handling and experimentally characterized liner adhesion/removal. B requires qualified screw/drive engineering, nonlinear structural/contact analysis with calibrated alloy behavior, measured feedstock compaction and metallurgical bonding evidence. Do not infer bonding from stress/strain or compaction alone. No machine safety or lifetime claim without physical validation, independent review and public-use acceptance. The project must not represent placeholder geometry or repeated state transitions as working mechanisms.
+
+Reference tooling: CadQuery STEP assemblies (https://cadquery.readthedocs.io/en/latest/assy.html); CalculiX nonlinear FEA (https://calculix.de/); Abaqus/Explicit nonlinear contact and large-deformation simulation (https://www.3ds.com/products/simulia/abaqus/explicit). No external solver installation or license purchase authorized or performed.
 
 ## Prototype sequence
 
