@@ -20,6 +20,16 @@ The complete physical implementation, including electronics-free quality accepta
 
 Open demo.html locally for the browser-only simulation. Run `node projects/cancycle/mechanical-cycle.js` for the 17 state-transition checks. The model represents ordered stages, forward-only public input, retained progress, simulated inspection/verification outcomes, collection/reset and fault isolation. Its stage transitions and accepted-turn counts are illustrative and are not actual machine timing or a mechanical design. Test-only approval and isolation buttons represent hypothetical external evidence; they are not controls on the physical sculpture. Do not use this model to actuate hardware.
 
+## R0.3 — animated kinematic demonstrator
+
+Open `motion-demo.html` locally in a browser. This is a standalone, dependency-free animation of the intended process stations and forward crank. It is a **prescribed-motion surrogate**, not a rigid-body contact, stress, fatigue, coating-removal, or metallurgical simulation. All successful outputs are hypothetical. No CAD tooling, physical loads or hardware control are included.
+
+Playback supports one, ten or 1,000 virtual cans, at 1×, 30×, 120× or 600× speed; pause, single-turn advance, rejected reverse, and simulated fault/reset. The 260 turns at 30 rpm are inherited illustrative assumptions, not measured targets. The stage allocations are arbitrary animation timing. The separate 1,000/100,000-cycle endurance loops test counting and ordered-stage invariants, not machinery wear or failure probability. They assume all feedstock and product acceptance outcomes; use the R0.2 sequence model for explicit simulated acceptance/fault gates.
+
+Verification on 2026-12-14: Node ran 100,000 cycles / 26,000,000 turns / 600,000 stage transitions. Headless Chromium, using the HTML content directly, passed one and ten cycle playback (260 and 2,600 turns), reverse retains progress, simulated jam blocks playback, endurance button, and no script errors. No physical reliability or safety result.
+
+Next: commission qualified mechanical engineering and material characterization to establish the actual cleaning/consolidation process and independently validated motion/force and fault models. Model non-load-bearing surrogate motion first; require physically measured evidence before modeling or claiming actual bonding, coating removal, life or safe public use. Continue to keep offline simulation independent of the all-mechanical physical machine.
+
 ## Prototype sequence
 
 | Stage | Physical deliverable | Advancement evidence |
