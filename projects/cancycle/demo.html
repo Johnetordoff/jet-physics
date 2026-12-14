@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CanCycle R0.1 | Interaction simulator</title>
+<style>
+:root{color-scheme:dark;font:16px system-ui,sans-serif;background:#141a20;color:#e8edf1}
+body{max-width:42rem;margin:2rem auto;padding:1rem}
+main{background:#222b33;border:1px solid #53636e;border-radius:1.5rem;padding:1.5rem}
+h1{letter-spacing:.05em} .notice{color:#d6dbdf}
+.controls{display:flex;flex-wrap:wrap;gap:.65rem}
+button{font:inherit;padding:.8rem;border:1px solid #a8b4bc;border-radius:.65rem;background:#34434e;color:white}
+button:disabled{opacity:.45} button:focus-visible{outline:3px solid #eee}
+progress{width:100%;height:1.5rem;accent-color:#a0cbb5}
+#count{font-size:3rem;font-variant-numeric:tabular-nums;margin:.5rem 0}
+</style>
+<main>
+<h1>CanCycle <small>R0.1</small></h1>
+<p class="notice">Interaction simulator — no metal processed, no machinery connected. Turn count is a demo value, not a manufacturing estimate.</p>
+<p id="status" role="status">Insert a virtual empty can.</p>
+<div id="count" aria-label="Turns remaining">—</div>
+<progress id="progress" value="0" max="30" aria-label="Simulated progress"></progress>
+<div class="controls">
+<button id="insert">Insert virtual can</button>
+<button id="turn" disabled>Turn virtual wheel</button>
+<button id="stop" disabled>Stop simulation</button>
+<button id="reset">Reset</button>
+</div>
+<p id="output" aria-live="polite"></p>
+</main>
+<script>
+"use strict";
+const target=30;
+const el=id=>document.getElementById(id);
+let state="idle", turns=0;
+function render(){
+  el("insert").disabled=state!=="idle";
+  el("turn").disabled=state!=="running";
+  el("stop").disabled=state!=="running";
+  el("count").textContent=state==="idle"?"—":String(target-turns);
+  el("progress").value=turns;
+  el("status").textContent={
+    idle:"Insert a virtual empty can.",
+    running:"Turn the virtual wheel.",
+    stopped:"Stopped. Reset before starting another simulation.",
+    complete:"Virtual cycle complete."
+  }[state];
+  el("output").textContent=state==="complete"?
+    "Simulated output: one aluminum piece and separately collected coating waste. No physical result is claimed.":"";
+}
+el("insert").addEventListener("click",()=>{if(state==="idle"){state="running";turns=0;render();}});
+el("turn").addEventListener("click",()=>{if(state==="running"){turns++;if(turns===target)state="complete";render();}});
+el("stop").addEventListener("click",()=>{if(state==="running"){state="stopped";render();}});
+el("reset").addEventListener("click",()=>{state="idle";turns=0;render();});
+render();
+</script></html>
