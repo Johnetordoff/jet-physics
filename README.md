@@ -1,6 +1,31 @@
 # Jet Physics
 
-Reproducible applied-physics and engineering research. First project: CanCycle.
+This repository develops testable engineering hypotheses, reproducible analysis and clearly documented evidence. Its first project, CanCycle, is a research concept; it is not an approved physical recycling machine or a fabrication guide.
+
+## Start here
+
+| Resource | Purpose |
+| --- | --- |
+| [CanCycle requirements](projects/cancycle/README.md) | Current mechanical operating requirements, research gates and acceptance evidence |
+| [Browser demonstration](projects/cancycle/demo.html) | Offline interaction simulation, not hardware control |
+| [Mechanical sequence model](projects/cancycle/mechanical-cycle.js) | State-machine model and deterministic checks |
+| [Trial evaluation tool](tools/evaluate_trial.py) | Standard-library trial bookkeeping and comparison |
+| [Synthetic example](projects/cancycle/trials/synthetic-demo.json) | Example trial record, not measured evidence |
+| [Agent and contributor guide](AGENTS.md) | Development rules and verification |
+
+### Quick start (offline)
+
+Clone the repository, open the demo file locally in a browser, or run the documented deterministic checks from the repository root:
+
+```sh
+git clone https://github.com/Johnetordoff/jet-physics.git
+cd jet-physics
+python3 tools/evaluate_trial.py self-test
+python3 tools/evaluate_trial.py evaluate projects/cancycle/trials/synthetic-demo.json
+node projects/cancycle/mechanical-cycle.js
+```
+
+Python 3.10+ is documented for the evaluator. Node runs the sequence checks; no network services or physical apparatus are needed. Results of simulations and synthetic records do not validate physical safety or material bonding.
 
 ## CanCycle R0.2 — entirely mechanical aluminum recycling sculpture
 
