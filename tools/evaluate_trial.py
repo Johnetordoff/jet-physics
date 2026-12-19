@@ -4,6 +4,7 @@ from __future__ import annotations
 import argparse
 import json
 import math
+from fractions import Fraction
 from pathlib import Path
 from typing import Any
 
@@ -39,7 +40,9 @@ def evaluate(record: dict[str, Any]) -> dict[str, Any]:
         raise ValueError("turns must be a whole number")
     seconds = number(record, "elapsed_s")
     work = number(record, "measured_work_j") if "measured_work_j" in record else None
-    gap = m_in - product - waste - retained
+    # Compare the reported decimal values before rounding for presentation.
+    # Subtracting binary floats can flip decisions at the uncertainty boundary.
+    gap = Fraction(str(m_in)) - sum(Fraction(str(m)) for m in (product, waste, retained))
     evidence = record.get("evidence", {})
     if not isinstance(evidence, dict):
         raise ValueError("evidence must be an object")
@@ -47,14 +50,14 @@ def evaluate(record: dict[str, Any]) -> dict[str, Any]:
         key for key in REQUIRED_EVIDENCE
         if not isinstance(evidence.get(key), str) or not evidence[key].strip()
     ]
-    closed = abs(gap) <= uncertainty
+    closed = abs(gap) <= Fraction(str(uncertainty))
     return {
         "trial_id": record["trial_id"],
         "revision": record["revision"],
         "protocol_id": record["protocol_id"],
         "kind": kind,
         "gross_product_fraction": round(product / m_in, 6),
-        "mass_balance_gap_g": round(gap, 6),
+        "mass_balance_gap_g": float(round(gap, 6)),
         "within_reported_uncertainty": closed,
         "turns": int(turns),
         "elapsed_s": seconds,
@@ -96,6 +99,19 @@ def self_test() -> None:
             result = evaluate(self.trial)
             self.assertTrue(result["within_reported_uncertainty"])
             self.assertEqual(result["gross_product_fraction"], round(11 / 13, 6))
+
+        def test_uncertainty_is_inclusive_and_order_independent(self) -> None:
+            for value, expected_gap in ((0.9, 0.1), (1.1, -0.1)):
+                for waste, retained in ((value, 1), (1, value)):
+                    with self.subTest(waste=waste, retained=retained):
+                        result = evaluate(dict(self.trial, waste_g=waste, retained_g=retained))
+                        self.assertEqual(result["mass_balance_gap_g"], expected_gap)
+                        self.assertTrue(result["within_reported_uncertainty"])
+
+        def test_gap_comparison_precedes_display_rounding(self) -> None:
+            result = evaluate(dict(self.trial, waste_g=0.89999999))
+            self.assertEqual(result["mass_balance_gap_g"], 0.1)
+            self.assertFalse(result["within_reported_uncertainty"])
 
         def test_simulation_cannot_release(self) -> None:
             self.trial["evidence"] = dict.fromkeys(REQUIRED_EVIDENCE, "placeholder")
