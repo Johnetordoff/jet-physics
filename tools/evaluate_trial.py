@@ -15,9 +15,17 @@ REQUIRED_EVIDENCE = (
 
 def number(record: dict[str, Any], key: str) -> float:
     value = record.get(key)
-    if type(value) not in (int, float) or not math.isfinite(value) or value < 0:
+    if type(value) not in (int, float) or value < 0:
         raise ValueError(f"{key}: expected a finite nonnegative number")
-    return float(value)
+    try:
+        converted = float(value)
+    except OverflowError as exc:
+        raise ValueError(f"{key}: outside the supported numeric range") from exc
+    if not math.isfinite(converted):
+        raise ValueError(f"{key}: expected a finite nonnegative number")
+    if type(value) is int and converted != value:
+        raise ValueError(f"{key}: cannot represent this integer exactly")
+    return converted
 
 
 def evaluate(record: dict[str, Any]) -> dict[str, Any]:
@@ -139,6 +147,29 @@ def self_test() -> None:
             with self.assertRaises(ValueError):
                 evaluate(self.trial)
 
+        def test_integer_range(self) -> None:
+            for value in (2**53 + 1, 10**325):
+                with self.subTest(value=value):
+                    with self.assertRaisesRegex(ValueError, "turns"):
+                        evaluate(dict(self.trial, turns=value))
+
+        def test_out_of_range_result_is_a_cli_error(self) -> None:
+            import subprocess
+            import sys
+            import tempfile
+
+            with tempfile.TemporaryDirectory() as tmp:
+                path = Path(tmp) / "trial.json"
+                path.write_text(json.dumps(dict(self.trial, elapsed_s=1e-310)), encoding="utf-8")
+                proc = subprocess.run(
+                    [sys.executable, __file__, "evaluate", str(path)],
+                    text=True, capture_output=True,
+                )
+            self.assertEqual(proc.returncode, 2)
+            self.assertEqual(proc.stdout, "")
+            self.assertIn("error:", proc.stderr)
+            self.assertNotIn("Traceback", proc.stderr)
+
     result = TextTestRunner(verbosity=2).run(defaultTestLoader.loadTestsFromTestCase(Tests))
     if not result.wasSuccessful():
         raise SystemExit(1)
@@ -160,9 +191,10 @@ def main() -> None:
         result = evaluate(load(args.trial)) if args.command == "evaluate" else compare(
             [load(path) for path in args.trials]
         )
-    except (ValueError, KeyError, OSError) as exc:
+        output = json.dumps(result, indent=2, allow_nan=False)
+    except (ValueError, KeyError, OSError, OverflowError) as exc:
         parser.error(str(exc))
-    print(json.dumps(result, indent=2, allow_nan=False))
+    print(output)
 
 
 if __name__ == "__main__":
