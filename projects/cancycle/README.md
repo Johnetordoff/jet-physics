@@ -1,4 +1,6 @@
-# CanCycle R0.2 — mechanical operating requirements
+# CanCycle R0.2 — historical mechanical operating requirements
+
+**Canceled by the owner on December 19, 2026.** This charter is retained for provenance only. No further CanCycle design, research, tests, physical prototyping or fabrication is planned. The active Jet Physics focus is [3D printing](https://github.com/Johnetordoff/jet-physics/issues/2).
 
 ## Intended user experience
 
