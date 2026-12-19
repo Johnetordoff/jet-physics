@@ -1,5 +1,9 @@
 # AGENTS.md — Jet Physics
 
+## Active owner direction (December 19, 2026)
+
+CanCycle is canceled; preserve historical source and evidence without developing, retesting or fabricating it. Slingfield remains on hold. Work on 3D printing only, following [issue #2](https://github.com/Johnetordoff/jet-physics/issues/2). Use reproducible offline geometry/printability checks and verified dimensions; no actual printer operation, paid services or purchases without authorization. The remaining CanCycle-specific instructions below apply only as historical records and do not authorize new work.
+
 Read [README.md](README.md) and the relevant project charter before changing anything. For CanCycle, [R0.2 requirements](projects/cancycle/README.md) supersede earlier electronic-control concepts.
 
 ## Repository map
