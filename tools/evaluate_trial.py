@@ -79,6 +79,8 @@ def compare(records: list[dict[str, Any]]) -> dict[str, Any]:
     if len({(r["kind"], r["protocol_id"]) for r in records}) != 1:
         raise ValueError("do not compare unlike protocols or simulated and measured data")
     results = [evaluate(r) for r in records]
+    if len({r["trial_id"].strip() for r in results}) != len(results):
+        raise ValueError("duplicate trial_id: each trial must have a distinct identifier")
     return {"trials": results, "note": "Descriptive metrics only; no safety or bonding inference."}
 
 
@@ -115,13 +117,24 @@ def self_test() -> None:
             self.trial["evidence"] = dict.fromkeys(REQUIRED_EVIDENCE, "placeholder")
             self.assertFalse(evaluate(self.trial)["review_ready"])
 
+        def test_duplicate_trial_id(self) -> None:
+            other = dict(self.trial, trial_id="other")
+            for duplicate in (self.trial, dict(self.trial, trial_id=" demo ", revision="R0.2")):
+                with self.assertRaisesRegex(ValueError, "duplicate trial_id"):
+                    compare([self.trial, other, duplicate])
+
+        def test_comparison_preserves_trial_order(self) -> None:
+            other = dict(self.trial, trial_id="another", revision="R0.2")
+            result = compare([self.trial, other])
+            self.assertEqual([r["trial_id"] for r in result["trials"]], ["demo", "another"])
+
         def test_mixed_protocol(self) -> None:
             with self.assertRaises(ValueError):
-                compare([self.trial, dict(self.trial, protocol_id="different")])
+                compare([self.trial, dict(self.trial, trial_id="other", protocol_id="different")])
 
         def test_mixed_kind(self) -> None:
             with self.assertRaises(ValueError):
-                compare([self.trial, dict(self.trial, kind="measured")])
+                compare([self.trial, dict(self.trial, trial_id="other", kind="measured")])
 
         def test_zero_elapsed(self) -> None:
             self.trial["elapsed_s"] = 0
