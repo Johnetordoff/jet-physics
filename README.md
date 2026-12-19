@@ -1,19 +1,23 @@
 # Jet Physics
 
-This repository develops testable engineering hypotheses, reproducible analysis and clearly documented evidence. Its first project, CanCycle, is a research concept; it is not an approved physical recycling machine or a fabrication guide.
+This repository develops testable engineering hypotheses, reproducible analysis and clearly documented evidence. **Active focus: 3D printing**, as directed by the owner on December 19, 2026. CanCycle is canceled; its files and prior evidence are retained only as historical research, not as an approved physical machine or a fabrication guide. Slingfield remains on hold.
 
-## Start here
+## Active development
+
+Follow [issue #2](https://github.com/Johnetordoff/jet-physics/issues/2) for bounded printable-design validation, mesh integrity, units and dimensions, fit/tolerance fixtures, and reproducible printability evidence. Offline results do not establish physical print quality, structural strength, or printer compatibility. No hardware operation, purchases or fabrication without authorization.
+
+## Archived CanCycle resources
 
 | Resource | Purpose |
 | --- | --- |
-| [CanCycle requirements](projects/cancycle/README.md) | Current mechanical operating requirements, research gates and acceptance evidence |
+| [CanCycle requirements](projects/cancycle/README.md) | Historical mechanical operating requirements, research gates and acceptance evidence |
 | [Browser demonstration](projects/cancycle/demo.html) | Offline interaction simulation, not hardware control |
 | [Mechanical sequence model](projects/cancycle/mechanical-cycle.js) | State-machine model and deterministic checks |
 | [Trial evaluation tool](tools/evaluate_trial.py) | Standard-library trial bookkeeping and comparison |
 | [Synthetic example](projects/cancycle/trials/synthetic-demo.json) | Example trial record, not measured evidence |
 | [Agent and contributor guide](AGENTS.md) | Development rules and verification |
 
-### Quick start (offline)
+### Historical reproducibility (offline; not an active development task)
 
 Clone the repository, open the demo file locally in a browser, or run the documented deterministic checks from the repository root:
 
@@ -28,7 +32,9 @@ node --test projects/cancycle/demo.test.js
 
 Python 3.10+ is documented for the evaluator. Node runs the sequence checks; no network services or physical apparatus are needed. Results of simulations and synthetic records do not validate physical safety or material bonding.
 
-## CanCycle R0.2 — entirely mechanical aluminum recycling sculpture
+## Archived CanCycle R0.2 — entirely mechanical aluminum recycling sculpture
+
+**Canceled December 19, 2026.** The following is preserved for provenance. It does not authorize further CanCycle work.
 
 Goal: insert one empty beverage can, turn a handwheel with visible progress, and collect a smooth, genuinely consolidated aluminum-alloy piece. Automatically segregate interior liner, exterior coatings and sealant into contained waste. No melting, acid, plasma, fine combustible metal powder, or abrupt stored-energy release. Home/public use is a **future acceptance target**, not an established capability.
 
