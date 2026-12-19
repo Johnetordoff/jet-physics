@@ -1,0 +1,24 @@
+name: CanCycle browser regression
+on:
+  pull_request:
+    paths:
+      - 'projects/cancycle/**'
+      - '.github/workflows/cancycle-browser.yml'
+  workflow_dispatch:
+
+permissions: {}
+jobs:
+  browser:
+    if: github.repository == 'Johnetordoff/jet-physics' && github.event.repository.private == false
+    runs-on: ubuntu-24.04
+    timeout-minutes: 4
+    steps:
+      - name: Check out the exact public revision without credentials
+        run: |
+          set -euo pipefail
+          git init -q .
+          git fetch -q --depth=1 "https://github.com/$GITHUB_REPOSITORY.git" "$GITHUB_SHA"
+          git checkout -q --detach FETCH_HEAD
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+      - name: Exercise the real page in headless Chrome at two widths
+        run: python3 projects/cancycle/browser_test.py
