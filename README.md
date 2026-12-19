@@ -23,6 +23,7 @@ cd jet-physics
 python3 tools/evaluate_trial.py self-test
 python3 tools/evaluate_trial.py evaluate projects/cancycle/trials/synthetic-demo.json
 node projects/cancycle/mechanical-cycle.js
+node --test projects/cancycle/demo.test.js
 ```
 
 Python 3.10+ is documented for the evaluator. Node runs the sequence checks; no network services or physical apparatus are needed. Results of simulations and synthetic records do not validate physical safety or material bonding.

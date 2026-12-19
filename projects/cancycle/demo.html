@@ -37,9 +37,15 @@ small{color:#d5dce0}details{margin-top:1rem}summary{cursor:pointer}
 <script>
 "use strict";
 let state=initialCycle();
-const labels={idle:"Ready for an empty can",captured:"Can captured",opening:"Opening can",decoating:"Removing coatings",segregating:"Separating waste",inspection:"Awaiting feedstock acceptance evidence",consolidating:"Consolidating",verification:"Awaiting product acceptance evidence",dispensing:"Ready to dispense",complete:"Virtual output ready",fault:"Fault — service isolation required",rejected:"Rejected — service isolation required"};
+const labels={idle:"Ready for an empty can",captured:"Can captured",opening:"Opening can",decoating:"Removing coatings",segregating:"Separating waste",inspection:"Awaiting feedstock acceptance evidence",consolidating:"Consolidating",verification:"Awaiting product acceptance evidence",dispensing:"Ready to dispense",complete:"Virtual output ready",fault:"Fault",rejected:"Rejected"};
 function render(){
- document.getElementById("status").textContent=labels[state.stage]+(state.paused?" — paused":"");
+ let status=labels[state.stage];
+ if(state.stage==="fault"||state.stage==="rejected"){
+  status+=state.isolated?" — simulated isolation complete, reset available":" — service isolation required";
+ }else if(state.paused){
+  status+=" — paused";
+ }
+ document.getElementById("status").textContent=status;
  document.getElementById("count").textContent=String(state.turns).padStart(4,"0");
  for(const b of document.querySelectorAll("[data-event]")){
   const event=b.dataset.event;b.disabled=event!=="reverse"&&cycleStep(state,event)===state;

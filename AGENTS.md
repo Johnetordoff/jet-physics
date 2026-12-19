@@ -21,6 +21,7 @@ The physical CanCycle concept is unvalidated. Software must not actuate hardware
 python3 tools/evaluate_trial.py self-test
 python3 tools/evaluate_trial.py evaluate projects/cancycle/trials/synthetic-demo.json
 node projects/cancycle/mechanical-cycle.js
+node --test projects/cancycle/demo.test.js
 ```
 
 Report exact checks run and results, revision, changed hypotheses and next evidence needed. Avoid presenting synthetic data as measured results. Keep unrelated physics efforts in their own project directories. Do not grant reuse rights absent an applicable license; this repository currently has no root license file.

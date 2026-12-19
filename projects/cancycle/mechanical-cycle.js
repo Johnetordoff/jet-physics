@@ -7,7 +7,7 @@ function cycleStep(s,event){
   if(event==="reverse")return s;
   if(event==="insert"&&s.stage==="idle")return {...initialCycle(),stage:"captured"};
   if(event==="jam"&&active)return {...s,stage:"fault",paused:false,isolated:false};
-  if(event==="pause"&&active)return {...s,paused:true};
+  if(event==="pause"&&active&&!s.paused)return {...s,paused:true};
   if(event==="forward"&&active){
     if(s.paused)return {...s,paused:false};
     if(!advance[s.stage])return s;
@@ -17,7 +17,7 @@ function cycleStep(s,event){
   if(event==="verification-pass"&&s.stage==="verification"&&!s.paused)return {...s,stage:"dispensing"};
   if((event==="inspection-fail"&&s.stage==="inspection"||event==="verification-fail"&&s.stage==="verification")&&!s.paused)return {...s,stage:"rejected",isolated:false};
   if(event==="collect"&&s.stage==="complete")return initialCycle();
-  if(event==="service-isolate"&&["fault","rejected"].includes(s.stage))return {...s,isolated:true};
+  if(event==="service-isolate"&&!s.isolated&&["fault","rejected"].includes(s.stage))return {...s,isolated:true};
   if(event==="service-reset"&&s.isolated&&["fault","rejected"].includes(s.stage))return initialCycle();
   return s;
 }
