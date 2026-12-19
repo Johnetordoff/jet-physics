@@ -28,13 +28,21 @@ def number(record: dict[str, Any], key: str) -> float:
     return converted
 
 
-def evaluate(record: dict[str, Any]) -> dict[str, Any]:
-    for key in ("trial_id", "revision", "protocol_id"):
-        if not isinstance(record.get(key), str) or not record[key].strip():
-            raise ValueError(f"{key}: required nonempty string")
+def trial_group(record: dict[str, Any]) -> tuple[str, str]:
     kind = record.get("kind")
     if kind not in ("simulated", "measured"):
         raise ValueError("kind: simulated or measured required")
+    protocol = record.get("protocol_id")
+    if not isinstance(protocol, str) or not protocol.strip():
+        raise ValueError("protocol_id: required nonempty string")
+    return kind, protocol
+
+
+def evaluate(record: dict[str, Any]) -> dict[str, Any]:
+    for key in ("trial_id", "revision"):
+        if not isinstance(record.get(key), str) or not record[key].strip():
+            raise ValueError(f"{key}: required nonempty string")
+    kind, protocol = trial_group(record)
     m_in = number(record, "input_g")
     if m_in <= 0:
         raise ValueError("input_g must be positive")
@@ -59,7 +67,7 @@ def evaluate(record: dict[str, Any]) -> dict[str, Any]:
     return {
         "trial_id": record["trial_id"],
         "revision": record["revision"],
-        "protocol_id": record["protocol_id"],
+        "protocol_id": protocol,
         "kind": kind,
         "gross_product_fraction": round(product / m_in, 6),
         "mass_balance_gap_g": round(gap, 6),
@@ -84,7 +92,7 @@ def load(path: str) -> dict[str, Any]:
 def compare(records: list[dict[str, Any]]) -> dict[str, Any]:
     if len(records) < 2:
         raise ValueError("compare requires at least two trials")
-    if len({(r["kind"], r["protocol_id"]) for r in records}) != 1:
+    if len({trial_group(r) for r in records}) != 1:
         raise ValueError("do not compare unlike protocols or simulated and measured data")
     results = [evaluate(r) for r in records]
     return {"trials": results, "note": "Descriptive metrics only; no safety or bonding inference."}
@@ -141,6 +149,14 @@ def self_test() -> None:
             result = evaluate(self.trial)
             self.assertTrue(result["review_ready"])
             self.assertIn("NOT AUTHORIZED", result["hardware_release"])
+
+        def test_invalid_comparison_fields(self) -> None:
+            for key in ("kind", "protocol_id"):
+                for value in ([], {}):
+                    other = dict(self.trial, trial_id="other", **{key: value})
+                    with self.subTest(key=key, value=value):
+                        with self.assertRaisesRegex(ValueError, key):
+                            compare([self.trial, other])
 
         def test_nonfinite(self) -> None:
             self.trial["input_g"] = float("nan")
