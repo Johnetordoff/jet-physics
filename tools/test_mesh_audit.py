@@ -1,5 +1,6 @@
-import unittest
-from mesh_audit import mesh
+from io import BytesIO
+import unittest, zipfile
+from mesh_audit import mesh, model, records
 # Unit tetrahedron: positive oriented volume 1/6.
 a,b,c,d=(0.,0.,0.),(1.,0.,0.),(0.,1.,0.),(0.,0.,1.)
 tet=[(a,c,b),(a,b,d),(a,d,c),(b,c,d)]
@@ -8,25 +9,36 @@ class TestTopology(unittest.TestCase):
         r=mesh(tet,'millimeter')
         self.assertTrue(r['topology_pass']);self.assertEqual(r['components'],1)
         self.assertAlmostEqual(r['signed_volume'],1/6,places=4)
+    def test_component_volume_is_translation_invariant(self):
+        far=[tuple(tuple(20600+x/10 for x in p) for p in f) for f in tet]
+        r=mesh(tet+far,'millimeter')
+        self.assertTrue(r['topology_pass'])
+        self.assertEqual(r['signed_volume'],round((1+0.1**3)/6,4))
+    def test_missing_coordinate_is_a_model_error(self):
+        data=BytesIO()
+        with zipfile.ZipFile(data,'w') as archive:
+            archive.writestr('3D/a.model','<model><object><mesh><vertices><vertex x="0" y="0"/></vertices></mesh></object></model>')
+        model(data.getvalue(),'missing-z.3mf')
+        result=records.pop()
+        self.assertFalse(result['topology_pass'])
+        self.assertIn('z',result['error'])
+    def assertRejected(self,faces,reason,count=1):
+        r=mesh(faces,'millimeter')
+        self.assertFalse(r['topology_pass'])
+        self.assertEqual(r[reason],count)
     def test_open_face(self):
-        r=mesh(tet[:-1],'millimeter')
-        self.assertFalse(r['topology_pass']);self.assertEqual(r['boundary_edges'],3)
+        self.assertRejected(tet[:-1],'boundary_edges',3)
     def test_reverse_face(self):
-        r=mesh(tet[:-1]+[tet[-1][::-1]],'millimeter')
-        self.assertFalse(r['topology_pass']);self.assertEqual(r['winding_conflicts'],3)
+        self.assertRejected(tet[:-1]+[tet[-1][::-1]],'winding_conflicts',3)
     def test_inverted_shell(self):
-        r=mesh([f[::-1] for f in tet],'millimeter')
-        self.assertFalse(r['topology_pass']);self.assertEqual(r['nonpositive_volume_components'],1)
+        self.assertRejected([f[::-1] for f in tet],'nonpositive_volume_components')
     def test_degenerate(self):
-        r=mesh(tet+[(a,a,b)],'millimeter')
-        self.assertFalse(r['topology_pass']);self.assertEqual(r['degenerate_triangles'],1)
+        self.assertRejected(tet+[(a,a,b)],'degenerate_triangles')
     def test_duplicate(self):
-        r=mesh(tet+[tet[0]],'millimeter')
-        self.assertFalse(r['topology_pass']);self.assertEqual(r['duplicate_triangles'],1)
+        self.assertRejected(tet+[tet[0]],'duplicate_triangles')
     def test_vertex_contact(self):
         other=[tuple(tuple(-x for x in p) for p in f[::-1]) for f in tet]
-        r=mesh(tet+other,'millimeter')
-        self.assertFalse(r['topology_pass']);self.assertEqual(r['nonmanifold_vertex_links'],1)
+        self.assertRejected(tet+other,'nonmanifold_vertex_links')
     def test_fit_separate_from_topology(self):
         big=[tuple(tuple(x*200 for x in p) for p in f) for f in tet]
         r=mesh(big,'millimeter')

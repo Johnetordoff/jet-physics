@@ -7,6 +7,9 @@ from io import BytesIO
 import hashlib, json, math, re, struct, sys, time, zipfile
 import xml.etree.ElementTree as ET
 
+TOPOLOGY_ERRORS = ('boundary_edges','nonmanifold_edges','winding_conflicts','degenerate_triangles',
+                   'duplicate_triangles','nonmanifold_vertex_links','nonpositive_volume_components')
+
 def sha(d): return hashlib.sha256(d).hexdigest()
 def vsub(a,b): return tuple(x-y for x,y in zip(a,b))
 def cross(a,b): return (a[1]*b[2]-a[2]*b[1],a[2]*b[0]-a[0]*b[2],a[0]*b[1]-a[1]*b[0])
@@ -25,7 +28,9 @@ def mesh(tris,units):
             key=tuple(round(x,6) for x in p)
             if key not in index: index[key]=len(vs); vs.append(key)
             ids.append(index[key])
-        if len(set(ids))!=3 or dot(cross(vsub(vs[ids[1]],vs[ids[0]]),vsub(vs[ids[2]],vs[ids[0]])),cross(vsub(vs[ids[1]],vs[ids[0]]),vsub(vs[ids[2]],vs[ids[0]])))<=1e-24:
+        a,b,c=(vs[j] for j in ids)
+        normal=cross(vsub(b,a),vsub(c,a))
+        if len(set(ids))!=3 or dot(normal,normal)<=1e-24:
             bad+=1; continue
         i=len(fs); fs.append(ids);parent.append(i); dup[tuple(sorted(ids))]+=1
         for a,b in zip(ids,ids[1:]+ids[:1]):
@@ -35,9 +40,12 @@ def mesh(tris,units):
     if not fs: raise ValueError("no nondegenerate triangles")
     bounds=[[min(p[i] for p in vs),max(p[i] for p in vs)] for i in range(3)]
     dims=[round(b-a,5) for a,b in bounds]
-    sizes=Counter(); vol=defaultdict(float); fans=defaultdict(dict)
+    vol=defaultdict(float); fans=defaultdict(dict)
     for i,f in enumerate(fs):
-        root=find(i); sizes[root]+=1; a,b,c=(vs[j] for j in f)
+        root=find(i)
+        # A local origin per shell avoids cancellation far from (0, 0, 0).
+        origin=vs[fs[root][0]]
+        a,b,c=(vsub(vs[j],origin) for j in f)
         vol[root]+=dot(a,cross(b,c))/6
         # Link graph: two faces meeting only at a vertex must be detected.
         for a,b,c in [(f[0],f[1],f[2]),(f[1],f[2],f[0]),(f[2],f[0],f[1])]:
@@ -57,10 +65,10 @@ def mesh(tris,units):
         nonmanifold_edges=sum(len(e)>2 for e in edges.values()),
         winding_conflicts=sum(len(e)==2 and e[0][1]==e[1][1] for e in edges.values()),
         degenerate_triangles=bad,duplicate_triangles=sum(n-1 for n in dup.values()),
-        nonmanifold_vertex_links=bad_links,components=len(sizes),
+        nonmanifold_vertex_links=bad_links,components=len(vol),
         nonpositive_volume_components=sum(v<=1e-9 for v in vol.values()),
         signed_volume=round(sum(vol.values()),4))
-    result['topology_pass']=not any(result[k] for k in ('boundary_edges','nonmanifold_edges','winding_conflicts','degenerate_triangles','duplicate_triangles','nonmanifold_vertex_links','nonpositive_volume_components'))
+    result['topology_pass']=not any(result[k] for k in TOPOLOGY_ERRORS)
     result['bed_180mm_axis_aligned_fit']=all(x<=180.001 for x in dims) if units in ('millimeter','assumed millimeter') else None
     return result
 
@@ -92,8 +100,8 @@ def model(data,name):
                     for ob in root.findall('.//{*}object'):
                         m=ob.find('{*}mesh')
                         if m is None:continue
-                        verts=[tuple(float(v.get(i)) for i in ('x','y','z')) for v in m.findall('./{*}vertices/{*}vertex')]
-                        ts=[tuple(int(t.get(i)) for i in ('v1','v2','v3')) for t in m.findall('./{*}triangles/{*}triangle')]
+                        verts=[tuple(float(v.attrib[i]) for i in ('x','y','z')) for v in m.findall('./{*}vertices/{*}vertex')]
+                        ts=[tuple(int(t.attrib[i]) for i in ('v1','v2','v3')) for t in m.findall('./{*}triangles/{*}triangle')]
                         if not verts or not ts or any(i<0 or i>=len(verts) for t in ts for i in t):raise ValueError('invalid mesh indices')
                         key=sha(json.dumps([u,verts,ts],separators=(',',':')).encode())
                         if key not in mesh_cache:mesh_cache[key]=mesh(([verts[i] for i in t] for t in ts),u)
@@ -135,5 +143,5 @@ if __name__=='__main__':
     Path(sys.argv[2]).write_text(json.dumps(out,indent=2))
     print('model files',len(records),'topology passes',sum(r['topology_pass'] for r in records),'unique STL',len(stl_cache),'unique 3MF meshes',len(mesh_cache),'archives',len(archives),'seconds',out['wall_s'])
     for r in records:
-        if not r['topology_pass']:print('FAIL',r['asset'],r.get('error') or {k:r.get(k) for k in ('boundary_edges','nonmanifold_edges','winding_conflicts','degenerate_triangles','duplicate_triangles','nonmanifold_vertex_links','nonpositive_volume_components')})
+        if not r['topology_pass']:print('FAIL',r['asset'],r.get('error') or {k:r.get(k) for k in TOPOLOGY_ERRORS})
     print('archive checks',archives)
