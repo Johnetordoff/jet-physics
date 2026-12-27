@@ -11,9 +11,11 @@ TOPOLOGY_ERRORS = ('boundary_edges','nonmanifold_edges','winding_conflicts','deg
                    'duplicate_triangles','nonmanifold_vertex_links','nonpositive_volume_components')
 
 def sha(d): return hashlib.sha256(d).hexdigest()
-def vsub(a,b): return tuple(x-y for x,y in zip(a,b))
+def vsub(a,b):
+    # Mesh vertices and local origins are three-coordinate tuples.
+    return a[0]-b[0], a[1]-b[1], a[2]-b[2]
 def cross(a,b): return (a[1]*b[2]-a[2]*b[1],a[2]*b[0]-a[0]*b[2],a[0]*b[1]-a[1]*b[0])
-def dot(a,b): return sum(x*y for x,y in zip(a,b))
+def dot(a,b): return sum((a[0]*b[0], a[1]*b[1], a[2]*b[2]))
 def mesh(tris,units):
     vs=[]; index={}; fs=[]; edges=defaultdict(list); dup=Counter(); bad=0; parent=[]
     def find(i):
@@ -28,13 +30,15 @@ def mesh(tris,units):
             key=tuple(round(x,6) for x in p)
             if key not in index: index[key]=len(vs); vs.append(key)
             ids.append(index[key])
-        a,b,c=(vs[j] for j in ids)
+        ia,ib,ic=ids
+        a,b,c=vs[ia],vs[ib],vs[ic]
         normal=cross(vsub(b,a),vsub(c,a))
         if len(set(ids))!=3 or dot(normal,normal)<=1e-24:
             bad+=1; continue
         i=len(fs); fs.append(ids);parent.append(i); dup[tuple(sorted(ids))]+=1
         for a,b in zip(ids,ids[1:]+ids[:1]):
-            k=tuple(sorted((a,b))); e=edges[k]
+            k=(a,b) if a<b else (b,a)
+            e=edges[k]
             if e: merge(i,e[0][0])
             e.append((i,a<b))
     if not fs: raise ValueError("no nondegenerate triangles")
@@ -45,7 +49,9 @@ def mesh(tris,units):
         root=find(i)
         # A local origin per shell avoids cancellation far from (0, 0, 0).
         origin=vs[fs[root][0]]
-        a,b,c=(vsub(vs[j],origin) for j in f)
+        a=vsub(vs[f[0]],origin)
+        b=vsub(vs[f[1]],origin)
+        c=vsub(vs[f[2]],origin)
         vol[root]+=dot(a,cross(b,c))/6
         # Link graph: two faces meeting only at a vertex must be detected.
         for a,b,c in [(f[0],f[1],f[2]),(f[1],f[2],f[0]),(f[2],f[0],f[1])]:
