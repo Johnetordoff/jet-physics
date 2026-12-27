@@ -14,6 +14,15 @@ class TestTopology(unittest.TestCase):
         r=mesh(tet+far,'millimeter')
         self.assertTrue(r['topology_pass'])
         self.assertEqual(r['signed_volume'],round((1+0.1**3)/6,4))
+    def test_offset_asymmetric_tetrahedron(self):
+        points = [(-10.5, 20., 1.5), (-8.5, 20., 1.5),
+                  (-10.5, 23., 1.5), (-10.5, 20., 5.5)]
+        faces = [tuple(points[i] for i in face) for face in
+                 [(0,2,1), (0,1,3), (0,3,2), (1,2,3)]]
+        result = mesh(faces, 'millimeter')
+        self.assertTrue(result['topology_pass'])
+        self.assertEqual(result['signed_volume'], 4.0)
+
     def test_missing_coordinate_is_a_model_error(self):
         data=BytesIO()
         with zipfile.ZipFile(data,'w') as archive:
